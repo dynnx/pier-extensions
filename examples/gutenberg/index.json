@@ -1,0 +1,18 @@
+{
+  "type": "ebook",
+  "name": "Harbor example books",
+  "testQuery": "dracula",
+  "plugins": [
+    {
+      "id": "gutenberg",
+      "name": "Project Gutenberg",
+      "version": "1.0.0",
+      "lang": "en",
+      "nsfw": false,
+      "description": "Over 70,000 free public-domain books.",
+      "site": "https://www.gutenberg.org",
+      "icon": "https://www.gutenberg.org/gutenberg/pg-logo-129x80.png",
+      "entry": "gutenberg.js"
+    }
+  ]
+}

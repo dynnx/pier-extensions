@@ -1,0 +1,17 @@
+{
+  "type": "ebook",
+  "name": "My Harbor books",
+  "testQuery": "the",
+  "plugins": [
+    {
+      "id": "my-source",
+      "name": "My Source",
+      "version": "1.0.0",
+      "lang": "en",
+      "nsfw": false,
+      "description": "Books from example.com.",
+      "site": "https://example.com",
+      "entry": "my-source.js"
+    }
+  ]
+}
