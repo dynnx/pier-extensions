@@ -1,6 +1,6 @@
 {
   "type": "ebook",
-  "name": "Harbor example books",
+  "name": "Pier example books",
   "testQuery": "dracula",
   "plugins": [
     {

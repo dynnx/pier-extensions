@@ -1,4 +1,4 @@
-// Project Gutenberg for Harbor: over 70,000 free public-domain books.
+// Project Gutenberg for Pier: over 70,000 free public-domain books.
 // Lists and book details come from Project Gutenberg's own catalog feeds (OPDS, a kind of XML). Each
 // book is one HTML page on gutenberg.org, which this splits into chapters at its headings.
 
@@ -52,7 +52,7 @@ function personName(name) {
   const parts = String(name || "")
     .replace(/,\s*(\d{3,4}\??|BCE?|-)[^,]*$/i, "")
     .split(", ");
-  // Anything after the given name is a title such as "graf" or "Sir", which Harbor does not need.
+  // Anything after the given name is a title such as "graf" or "Sir", which Pier does not need.
   return parts.length >= 2 ? `${parts[1]} ${parts[0]}` : parts[0];
 }
 
@@ -71,7 +71,7 @@ function bookFrom(entry, knownId) {
 
 // ---- Lists ----------------------------------------------------------------------------------------
 
-// Harbor asks for books from `offset` on; the catalog counts from 1 with start_index.
+// Pier asks for books from `offset` on; the catalog counts from 1 with start_index.
 async function list(offset, query, tagId) {
   const terms = [query.trim()];
   if (tagId && tagId.startsWith("topic:")) terms.push(`s.${tagId.slice(6)}`);
@@ -85,7 +85,7 @@ async function list(offset, query, tagId) {
 
   const answer = await harbor.http(`${SITE}/ebooks/search.opds/?${params.join("&")}`);
   if (!answer.ok) throw new Error(`Project Gutenberg answered ${answer.status}`);
-  return bookEntries(answer.body).map(bookFrom);
+  return bookEntries(answer.body).map((entry) => bookFrom(entry));
 }
 
 // The book's own feed has the summary, subjects and language that search results leave out.
@@ -287,7 +287,7 @@ harbor.register({
     const { url, sections } = await bookPage(id);
     const section = sections[Number(index)];
     if (!section) throw new Error("This chapter is no longer in the book.");
-    // Harbor turns the HTML into text and keeps its pictures; baseUrl makes their addresses whole.
+    // Pier turns the HTML into text and keeps its pictures; baseUrl makes their addresses whole.
     return { html: section.html, baseUrl: url };
   },
 });

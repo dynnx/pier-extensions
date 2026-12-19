@@ -1,4 +1,4 @@
-// Copied from HarborMac/src/assets/addon-formats/harbor-ebook-runtime.js by tools/sync-from-harbor.mjs. Do not edit here.
+// Copied from pier-mac/src/assets/addon-formats/harbor-ebook-runtime.js by tools/sync-from-pier.mjs. Do not edit here.
 // Harbor's own book extensions, made the same in every Harbor app. Hand written, not built: it runs as
 // text inside the plugin sandbox (the Mac's worker, JavaScriptCore on the iPhone and Apple TV), so it
 // uses nothing but the language. The format is described in src/lib/addon-formats/harbor-ebook/README.md.

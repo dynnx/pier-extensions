@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Tries a Harbor book extension on this computer, the way the Harbor apps run it.
+// Tries a Pier book extension on this computer, the way the Pier apps run it.
 //
-//   node tools/harbor-books.mjs check <folder>
-//   node tools/harbor-books.mjs try <folder> [extension-id] <method> [arguments...] [--set key=value]
+//   node tools/pier-books.mjs check <folder>
+//   node tools/pier-books.mjs try <folder> [extension-id] <method> [arguments...] [--set key=value]
 //
 // Needs Node 18 or newer and nothing else. See docs/book-extensions.md.
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -15,7 +15,7 @@ const LIB = fileURLToPath(new URL("./lib/", import.meta.url));
 const RUNTIME = readFileSync(join(LIB, "harbor-ebook-runtime.js"), "utf8");
 const PRELUDE = readFileSync(join(LIB, "bare-prelude.js"), "utf8");
 
-// The strictest limits of all the Harbor apps, so what passes here passes everywhere.
+// The strictest limits of all the Pier apps, so what passes here passes everywhere.
 const MOST_CODE_BYTES = 2 * 1024 * 1024;
 const MOST_ANSWER_BYTES = 8 * 1024 * 1024;
 const MOST_PAGE_CHARS = 6 * 1024 * 1024;
@@ -44,10 +44,10 @@ async function httpCall(url, options = {}, log) {
     throw new Error(`not a web address: ${url}`);
   }
   if (!/^https?:$/.test(target.protocol)) throw new Error(`only http and https are allowed: ${url}`);
-  if (privateHost(target.hostname)) throw new Error(`Harbor blocks local and private addresses: ${target.hostname}`);
+  if (privateHost(target.hostname)) throw new Error(`Pier blocks local and private addresses: ${target.hostname}`);
   const headers = {};
   for (const [key, value] of Object.entries(options.headers ?? {})) {
-    if (DROPPED_HEADERS.has(key.toLowerCase())) log(`(header "${key}" is dropped by Harbor)`);
+    if (DROPPED_HEADERS.has(key.toLowerCase())) log(`(header "${key}" is dropped by Pier)`);
     else headers[key] = String(value);
   }
   const timeout = Math.min(Math.max(Number(options.timeoutMs) || 30_000, 1_000), 45_000);
@@ -59,7 +59,7 @@ async function httpCall(url, options = {}, log) {
     signal: AbortSignal.timeout(timeout),
   });
   const bytes = Buffer.from(await answer.arrayBuffer());
-  if (bytes.length > MOST_ANSWER_BYTES) throw new Error(`the answer is too large (${bytes.length} bytes, Harbor's limit is ${MOST_ANSWER_BYTES})`);
+  if (bytes.length > MOST_ANSWER_BYTES) throw new Error(`the answer is too large (${bytes.length} bytes, Pier's limit is ${MOST_ANSWER_BYTES})`);
   if (finalUrlIsPrivate(answer.url)) throw new Error("a redirect went to a local address");
   const body = options.responseType === "base64" ? bytes.toString("base64") : bytes.toString("utf8");
   const out = { status: answer.status, ok: answer.ok, headers: Object.fromEntries(answer.headers), body, url: answer.url };
@@ -246,7 +246,7 @@ async function check(folder) {
     let plugin;
     try {
       plugin = startExtension(dir, row, {}, log);
-      ok("starts in Harbor's book runtime");
+      ok("starts in Pier's book runtime");
     } catch (error) {
       bad(`does not start: ${error.message}`);
       continue;
@@ -301,7 +301,7 @@ async function check(folder) {
     }
     const book = books[0];
     try {
-      // A fresh start, as after reopening the app: Harbor fills a missing detail from the list it came
+      // A fresh start, as after reopening the app: Pier fills a missing detail from the list it came
       // from, which would hide a detail method that does not work.
       const detail = await call(startExtension(dir, row, {}, log), "detail", [book.id]);
       if (detail?.title) ok(`detail: "${detail.title}"${detail.author ? ` by ${detail.author}` : ""}`);
@@ -358,12 +358,12 @@ async function tryOut(folder, rest, settings) {
 }
 
 function usage() {
-  console.log(`Try a Harbor book extension on this computer.
+  console.log(`Try a Pier book extension on this computer.
 
-  node tools/harbor-books.mjs check <folder>
-      Checks index.json and runs each extension the way Harbor does when it is added.
+  node tools/pier-books.mjs check <folder>
+      Checks index.json and runs each extension the way Pier does when it is added.
 
-  node tools/harbor-books.mjs try <folder> [extension-id] <method> [arguments...]
+  node tools/pier-books.mjs try <folder> [extension-id] <method> [arguments...]
       popular [offset]           search <words> [offset]
       detail <book-id>           chapters <book-id>
       content <chapter-id>       tags        settings

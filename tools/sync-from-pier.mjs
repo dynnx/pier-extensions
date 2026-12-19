@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Copies the pieces of Harbor that run a book extension into tools/lib, so harbor-books.mjs runs an
-// extension the same way the apps do. Run it after the runtime changes in HarborMac:
-//   node tools/sync-from-harbor.mjs [path/to/HarborMac]
+// Copies the pieces of Pier that run a book extension into tools/lib, so pier-books.mjs runs an
+// extension the same way the apps do. Run it after the runtime changes in pier-mac:
+//   node tools/sync-from-pier.mjs [path/to/pier-mac]
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const mac = resolve(process.argv[2] ?? join(here, "../../HarborMac"));
+const mac = resolve(process.argv[2] ?? join(here, "../../pier-mac"));
 const read = (path) => readFileSync(join(mac, path), "utf8");
-const header = (from) => `// Copied from HarborMac/${from} by tools/sync-from-harbor.mjs. Do not edit here.\n`;
+const header = (from) => `// Copied from pier-mac/${from} by tools/sync-from-pier.mjs. Do not edit here.\n`;
 
 // The runtime every app wraps around an extension.
 const runtime = read("src/assets/addon-formats/harbor-ebook-runtime.js");

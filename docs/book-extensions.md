@@ -1,7 +1,7 @@
-# Making a book extension for Harbor
+# Making a book extension for Pier
 
-A book extension adds a place to find and read books in Harbor. It is one JavaScript file plus an
-`index.json` that lists it. Harbor runs the same file the same way on the Mac, iPhone, Apple TV and
+A book extension adds a place to find and read books in Pier. It is one JavaScript file plus an
+`index.json` that lists it. Pier runs the same file the same way on the Mac, iPhone, Apple TV and
 Google TV.
 
 This folder has everything you need:
@@ -10,7 +10,7 @@ This folder has everything you need:
 | --- | --- |
 | `template/` | A starting point. Copy it. |
 | `examples/gutenberg/` | A finished extension for Project Gutenberg (search, tags, settings, chapters, pictures). |
-| `tools/harbor-books.mjs` | Tries an extension on your computer the way Harbor runs it. |
+| `tools/pier-books.mjs` | Tries an extension on your computer the way Pier runs it. |
 
 You need [Node.js](https://nodejs.org) 18 or newer to use the tester. Nothing else to install.
 
@@ -19,16 +19,16 @@ You need [Node.js](https://nodejs.org) 18 or newer to use the tester. Nothing el
 1. Copy `template/` to a new folder, say `my-books/`.
 2. In `my-books/index.json`, set the `id`, `name` and `entry` (the file name).
 3. In the `.js` file, fill in `search` and `content`. Everything else is optional.
-4. Run `node tools/harbor-books.mjs check my-books` until it says **Everything works.**
+4. Run `node tools/pier-books.mjs check my-books` until it says **Everything works.**
 5. Put the folder online (see [Putting it online](#putting-it-online)) and add the link to
-   `index.json` in Harbor.
+   `index.json` in Pier.
 
 ## The list: `index.json`
 
 ```json
 {
   "type": "ebook",
-  "name": "My Harbor books",
+  "name": "My Pier books",
   "plugins": [
     {
       "id": "my-source",
@@ -45,14 +45,14 @@ You need [Node.js](https://nodejs.org) 18 or newer to use the tester. Nothing el
 }
 ```
 
-- `type` must be `"ebook"` (`"book"`, `"books"` and `"novel"` work too). That is how Harbor knows
+- `type` must be `"ebook"` (`"book"`, `"books"` and `"novel"` work too). That is how Pier knows
   it is a book list and not a manga or video one.
 - One list can hold many extensions. `"extensions"` works in place of `"plugins"`.
 - `id`: lower case letters, numbers, dots and dashes. Never change it once people use it, or
-  Harbor treats it as a different extension.
-- `version`: raise it every time you change the code. Harbor uses it to see that an update exists.
+  Pier treats it as a different extension.
+- `version`: raise it every time you change the code. Pier uses it to see that an update exists.
 - `entry`: the file name next to `index.json`, or a full `https://` address.
-- `site` (optional): the source's home page. Harbor shows it under the name.
+- `site` (optional): the source's home page. Pier shows it under the name.
 - `icon`, `description`, `lang`, `nsfw` (optional): shown in the extension list. Set `nsfw: true`
   when the source has adult books.
 - `format` (optional): if you add it, it must be `"harbor"`.
@@ -61,7 +61,8 @@ You need [Node.js](https://nodejs.org) 18 or newer to use the tester. Nothing el
 
 ## The extension
 
-An extension calls `harbor.register` with an object of methods. Every method can be `async`.
+An extension calls `harbor.register` (the object is called `harbor` in the code, because Pier is
+based on Harbor) with an object of methods. Every method can be `async`.
 
 ```js
 harbor.register({
@@ -79,14 +80,14 @@ harbor.register({
 });
 ```
 
-Harbor refuses an extension that has neither `search` nor `popular`, or has no `content`. The
+Pier refuses an extension that has neither `search` nor `popular`, or has no `content`. The
 error says which one is missing.
 
 ### `search(query, offset, tagId)` and `popular(offset, tagId)`
 
-Return an array of books. `offset` counts the books Harbor has already shown: `0` for the first
+Return an array of books. `offset` counts the books Pier has already shown: `0` for the first
 page, then the number of books it has. Turn it into the site's own paging, for example
-`page = Math.floor(offset / 20) + 1`. Return `[]` when there are no more; Harbor stops asking.
+`page = Math.floor(offset / 20) + 1`. Return `[]` when there are no more; Pier stops asking.
 
 `tagId` is one of your `tags()` ids when the person picked a filter, otherwise `undefined`.
 
@@ -105,14 +106,14 @@ Only `id` and `title` are required.
   year: 1897,
   status: "completed",           // or "ongoing", "hiatus"
   siteUrl: "https://…/345",      // a full http(s) address
-  isbn: "9780141439846",         // optional: helps Harbor find the right cover and details
+  isbn: "9780141439846",         // optional: helps Pier find the right cover and details
 }
 ```
 
-Harbor also reads `seriesTitle`, `altTitle`, `altTitles`, `originalLanguage`, `chapters` (a count),
+Pier also reads `seriesTitle`, `altTitle`, `altTitles`, `originalLanguage`, `chapters` (a count),
 `volumes`, `score`, `trendingScore`, `internalCover`, `anilistId`, `googleBooksId`, `openLibraryId`,
 `wikidataId` and `isFanMade` (`true` hides that book). Send identifiers only when the site really
-has them: Harbor uses them to look up the book and a wrong one shows the wrong book.
+has them: Pier uses them to look up the book and a wrong one shows the wrong book.
 
 Books without an `id` or `title` are skipped, the same `id` twice is shown once, and a list is cut
 at 500 books.
@@ -135,8 +136,8 @@ Return the chapters in reading order:
 ```
 
 - `id` is required: it is what `content()` gets.
-- `position`: `0` is read first. Give it to every chapter or to none. With it, Harbor keeps exactly
-  that order. Without it, Harbor sorts by `chapter` when every chapter has a number, and otherwise
+- `position`: `0` is read first. Give it to every chapter or to none. With it, Pier keeps exactly
+  that order. Without it, Pier sorts by `chapter` when every chapter has a number, and otherwise
   keeps your order.
 - Books in parts: add `volume` (an id like `"1"`) and `volumeTitle` (`"Book One: 1805"`) to each
   chapter. You can also nest them: `[{ volume: "1", volumeTitle: "…", chapters: [ … ] }]`.
@@ -155,7 +156,7 @@ return { html: "<p>Some HTML…</p>", baseUrl: "https://site/chapter/1" };
 return { text: "…", images: ["https://…/1.jpg", "https://…/2.jpg"] };
 ```
 
-With `html`, Harbor turns the HTML into text (paragraphs, line breaks, no scripts or menus) and
+With `html`, Pier turns the HTML into text (paragraphs, line breaks, no scripts or menus) and
 keeps the pictures in order. `baseUrl` (or `url`) is used to make picture addresses whole. Picture
 addresses must end up as full `http(s)` addresses. If a picture needs a header to load, add
 `imageHeaders: { Referer: "https://site/" }`.
@@ -164,9 +165,9 @@ An empty chapter is an error: "The extension sent nothing for this chapter."
 
 ### `tags()`
 
-Filters for browsing. Return `[{ id, name, group? }]`. Harbor passes the chosen `id` to `popular`
+Filters for browsing. Return `[{ id, name, group? }]`. Pier passes the chosen `id` to `popular`
 and `search` as `tagId`, one at a time. Make ids say what they are, like `genre:fantasy` or
-`topic:horror`. These ids mean something to Harbor; return them only if the site really supports
+`topic:horror`. These ids mean something to Pier; return them only if the site really supports
 them:
 
 ```
@@ -192,7 +193,7 @@ settings() {
 
 Types are `text`, `select` and `toggle`. Read a value anywhere with `harbor.setting("language")`:
 you get what the person chose, or your `defaultValue`. `harbor.settings()` gives all of them.
-Harbor reads the fields when the extension is added; after you change them, raise `version`.
+Pier reads the fields when the extension is added; after you change them, raise `version`.
 The settings appear in Settings → Plugins on the Mac and Google TV, and on the extension's page on
 iPhone and Apple TV.
 
@@ -245,7 +246,7 @@ styles and hidden elements are taken out first.
 
 ### `harbor.htmlToText(html, baseUrl?)`
 
-Turns a piece of HTML into `{ text, images }`, the same way Harbor reads `{ html }` content.
+Turns a piece of HTML into `{ text, images }`, the same way Pier reads `{ html }` content.
 Handy for titles with tags in them.
 
 ### `harbor.setting(key)` and `harbor.settings()`
@@ -254,7 +255,7 @@ See [settings()](#settings).
 
 ### `harbor.log(...things)`
 
-Writes a line to Harbor's log (and to the tester's output). Keep secrets out of it.
+Writes a line to Pier's log (and to the tester's output). Keep secrets out of it.
 
 ### `await harbor.sleep(ms)`
 
@@ -263,30 +264,30 @@ Waits. Use it to be gentle with a site that limits requests.
 ## Trying it on your computer
 
 ```bash
-node tools/harbor-books.mjs check my-books
+node tools/pier-books.mjs check my-books
 ```
 
-`check` reads `index.json` and runs each extension the way Harbor does when you add it: it starts
+`check` reads `index.json` and runs each extension the way Pier does when you add it: it starts
 it, reads its settings and tags, asks for popular books and a search, a second page, a book's
 details, its chapters and the first chapter. Each step is a ✓ or a ✗ with the reason.
 
-`try` runs one method and prints what Harbor would get:
+`try` runs one method and prints what Pier would get:
 
 ```bash
-node tools/harbor-books.mjs try examples/gutenberg search "dracula"
-node tools/harbor-books.mjs try examples/gutenberg popular 25 topic:horror
-node tools/harbor-books.mjs try examples/gutenberg detail 345
-node tools/harbor-books.mjs try examples/gutenberg chapters 345
-node tools/harbor-books.mjs try examples/gutenberg content 345/3
-node tools/harbor-books.mjs try examples/gutenberg popular 0 --set language=fr
+node tools/pier-books.mjs try examples/gutenberg search "dracula"
+node tools/pier-books.mjs try examples/gutenberg popular 25 topic:horror
+node tools/pier-books.mjs try examples/gutenberg detail 345
+node tools/pier-books.mjs try examples/gutenberg chapters 345
+node tools/pier-books.mjs try examples/gutenberg content 345/3
+node tools/pier-books.mjs try examples/gutenberg popular 0 --set language=fr
 ```
 
 If a folder has more than one extension, put its id after the folder:
 `try my-books my-source search "dune"`.
 
-The tester uses Harbor's real book runtime and the Mac's selector rules (the strictest), so an
-extension that works here works in the apps. Its copy of those comes from HarborMac; after
-the runtime changes there, run `node tools/sync-from-harbor.mjs`.
+The tester uses Pier's real book runtime and the Mac's selector rules (the strictest), so an
+extension that works here works in the apps. Its copy of those comes from pier-mac; after
+the runtime changes there, run `node tools/sync-from-pier.mjs`.
 
 ## Putting it online
 
@@ -295,25 +296,28 @@ addresses, so a file on your computer won't work.
 
 The easy way is GitHub:
 
-1. Make a public repository (for example `harbor-books`) and put your folder in it.
+1. Make a public repository (for example `pier-books`) and put your folder in it.
 2. The list's address is
-   `https://raw.githubusercontent.com/<you>/harbor-books/main/my-books/index.json`.
-3. Keep `entry` as a plain file name. Harbor finds it next to `index.json`.
+   `https://raw.githubusercontent.com/<you>/pier-books/main/my-books/index.json`.
+3. Keep `entry` as a plain file name. Pier finds it next to `index.json`.
 
 Any static host works the same way (GitHub Pages, Cloudflare Pages, your own server with https).
 
-To ship an update, change the code, raise `version` in `index.json` and push. Harbor sees the new
+To ship an update, change the code, raise `version` in `index.json` and push. Pier sees the new
 version the next time it checks the list.
 
-## Adding it in Harbor
+## Adding it in Pier
 
-- **Mac and Google TV:** eBook → Sources → Extensions, paste the `index.json` address, then add the
+Copy the address of your `index.json`, then:
+
+- **Mac and Google TV:** on the Books page, open Sources → Extensions, paste the address and add the
   extensions you want.
-- **iPhone and iPad:** Manga → Extensions, paste the address. Book extensions show up in Books.
-- **Apple TV:** Manga → Extensions → Add, paste or type the address (the iPhone remote's keyboard
-  helps).
+- **iPhone and iPad:** Manga → the options menu → Add extensions → Add from a link. Book extensions
+  show up in Books.
+- **Apple TV:** open Extensions on the TV, scan the code with your phone, paste the address there and
+  press Send to TV.
 
-Harbor runs the extension once while adding it and refuses it with the reason if a required method
+Pier runs the extension once while adding it and refuses it with the reason if a required method
 is missing or broken.
 
 ## Limits
@@ -323,8 +327,8 @@ is missing or broken.
   one call.
 - Books are read as text and pictures. Downloading whole EPUB or PDF files is not part of this
   format yet.
-- Only add sources you are allowed to read. Public-domain libraries (Project Gutenberg, Standard
-  Ebooks, Wikisource) and sites with an open API are a good start.
+- Only add sources you are allowed to read. Public-domain libraries (Project Gutenberg,
+  Wikisource) and sites with an open API are a good start.
 
 ## Good habits
 
@@ -332,6 +336,10 @@ is missing or broken.
 - Keep the same ids forever. People's reading progress is saved against them.
 - Return `[]` instead of throwing when a search finds nothing.
 - Throw an `Error` with a short, plain message when something is really wrong ("The site is
-  down"). Harbor shows it.
+  down"). Pier shows it.
 - Cache what you fetch for one book in a variable if every chapter would fetch the same page (the
   Gutenberg example keeps the last 3 books).
+
+## Questions
+
+Ask in [PIER Community on Discord](https://discord.gg/XyCFpTjRcE), in the extensions channel.

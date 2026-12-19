@@ -1,4 +1,4 @@
-// Copied from HarborMac/src/lib/manga/plugins/sandbox.ts (selector engine) by tools/sync-from-harbor.mjs. Do not edit here.
+// Copied from pier-mac/src/lib/manga/plugins/sandbox.ts (selector engine) by tools/sync-from-pier.mjs. Do not edit here.
 export function makeDocument(tree) {
   function isEl(node) { return node != null && typeof node === "object" && typeof node.t === "string"; }
   function children(node) { return isEl(node) && Array.isArray(node.c) ? node.c : []; }

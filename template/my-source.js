@@ -1,6 +1,6 @@
-// My Source for Harbor. Copy this folder, rename things, and fill in the parts marked TODO.
+// My Source for Pier. Copy this folder, rename things, and fill in the parts marked TODO.
 // The guide is docs/book-extensions.md. Try it with:
-//   node tools/harbor-books.mjs check template
+//   node tools/pier-books.mjs check template
 //
 // An extension has no fetch, no DOM and no storage. Everything goes through `harbor`:
 //   await harbor.http(url, options)     -> { status, ok, headers, body, url }
@@ -8,12 +8,12 @@
 //   await harbor.parseHtml(html)        -> a page you can querySelector / querySelectorAll
 //   harbor.htmlToText(html).text        -> readable text from a bit of HTML
 //   harbor.setting(key)                 -> what the person chose in your settings()
-//   harbor.log(...)                     -> a line in Harbor's log
+//   harbor.log(...)                     -> a line in Pier's log
 
 const SITE = "https://example.com"; // TODO: the site you read books from
 const PAGE_SIZE = 20; // TODO: how many books the site lists per page
 
-// Turns one book from the site into what Harbor shows. Only id and title are required.
+// Turns one book from the site into what Pier shows. Only id and title are required.
 function toBook(item) {
   return {
     id: String(item.id), // anything that lets detail() and chapters() find the book again
@@ -66,7 +66,7 @@ harbor.register({
     return found ? found.books.map(toBook) : [];
   },
 
-  // Return [] when there are no more results; Harbor stops asking.
+  // Return [] when there are no more results; Pier stops asking.
   async search(query, offset, tagId) {
     const page = Math.floor(offset / PAGE_SIZE) + 1;
     // TODO: the site's search address
@@ -76,7 +76,7 @@ harbor.register({
     return found ? found.books.map(toBook) : [];
   },
 
-  // Optional: more about one book. Without it Harbor uses what popular() or search() gave.
+  // Optional: more about one book. Without it Pier uses what popular() or search() gave.
   async detail(id) {
     const found = await harbor.http(`${SITE}/api/books/${encodeURIComponent(id)}`, { responseType: "json" });
     return found ? toBook(found) : null;
@@ -95,7 +95,7 @@ harbor.register({
     }));
   },
 
-  // The chapter itself: plain text, { text }, or { html } that Harbor turns into text and pictures.
+  // The chapter itself: plain text, { text }, or { html } that Pier turns into text and pictures.
   async content(chapterId) {
     const url = new URL(chapterId, SITE).href;
     const page = await harbor.http(url);
