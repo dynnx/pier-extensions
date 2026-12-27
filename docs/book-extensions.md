@@ -1,8 +1,8 @@
 # Making a book extension for Pier
 
 A book extension adds a place to find and read books in Pier. It is one JavaScript file plus an
-`index.json` that lists it. Pier runs the same file the same way on the Mac, iPhone, Apple TV and
-Google TV.
+`index.json` that lists it. Pier runs the same file the same way on the Mac, Windows, iPhone,
+Apple TV and Google TV.
 
 This folder has everything you need:
 
@@ -194,7 +194,7 @@ settings() {
 Types are `text`, `select` and `toggle`. Read a value anywhere with `harbor.setting("language")`:
 you get what the person chose, or your `defaultValue`. `harbor.settings()` gives all of them.
 Pier reads the fields when the extension is added; after you change them, raise `version`.
-The settings appear in Settings → Plugins on the Mac and Google TV, and on the extension's page on
+The settings appear in Settings → Plugins on the Mac, Windows and Google TV, and on the extension's page on
 iPhone and Apple TV.
 
 ## What `harbor` gives you
@@ -310,7 +310,7 @@ version the next time it checks the list.
 
 Copy the address of your `index.json`, then:
 
-- **Mac and Google TV:** on the Books page, open Sources → Extensions, paste the address and add the
+- **Mac, Windows and Google TV:** on the Books page, open Sources → Extensions, paste the address and add the
   extensions you want.
 - **iPhone and iPad:** Manga → the options menu → Add extensions → Add from a link. Book extensions
   show up in Books.

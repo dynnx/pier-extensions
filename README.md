@@ -1,6 +1,6 @@
 # Pier extensions
 
-Make your own book sources for [Pier](https://github.com/dynnx/pier). You write one JavaScript file and a small `index.json`, and it works in Pier on the Mac, iPhone, iPad, Apple TV and Google TV.
+Make your own book sources for [Pier](https://github.com/dynnx/pier). You write one JavaScript file and a small `index.json`, and it works in Pier on the Mac, Windows, iPhone, iPad, Apple TV and Google TV.
 
 - **How to make one:** [docs/book-extensions.md](docs/book-extensions.md)
 - **Start here:** copy [template/](template/)
