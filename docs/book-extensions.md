@@ -286,7 +286,7 @@ If a folder has more than one extension, put its id after the folder:
 `try my-books my-source search "dune"`.
 
 The tester uses Pier's real book runtime and the Mac's selector rules (the strictest), so an
-extension that works here works in the apps. Its copy of those comes from pier-mac; after
+extension that works here works in the apps. Its copy of those comes from the `app` folder of the Pier repo; after
 the runtime changes there, run `node tools/sync-from-pier.mjs`.
 
 ## Putting it online

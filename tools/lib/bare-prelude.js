@@ -1,4 +1,4 @@
-// Copied from pier-mac/src/lib/addon-formats/shared/base.ts (BARE_PRELUDE) by tools/sync-from-pier.mjs. Do not edit here.
+// Copied from pier/app/src/lib/addon-formats/shared/base.ts (BARE_PRELUDE) by tools/sync-from-pier.mjs. Do not edit here.
 
 ;(function () {
   var G = Function("return this")();

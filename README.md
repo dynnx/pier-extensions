@@ -35,7 +35,7 @@ Post it in the extensions channel of [PIER Community on Discord](https://discord
 
 ## Keeping the tester in step
 
-`tools/lib/` holds copies of the code Pier runs extensions with. After that code changes in [pier-mac](https://github.com/dynnx/pier-mac), run `node tools/sync-from-pier.mjs path/to/pier-mac`.
+`tools/lib/` holds copies of the code Pier runs extensions with. After that code changes in [Pier](https://github.com/dynnx/pier) (its `app` folder), run `node tools/sync-from-pier.mjs path/to/pier/app`.
 
 ## License
 
